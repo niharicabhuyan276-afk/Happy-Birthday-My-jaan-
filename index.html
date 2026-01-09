@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bubulu 💝</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS',cursive;
+  background:#ffe6f0;
+  color:#ff3366;
+  text-align:center;
+  overflow:hidden;
+}
+section{display:none;padding:60px 20px;}
+section.active{display:block}
+
+h1{font-size:2.6rem}
+p{font-size:1.4rem}
+
+button{
+  background:#ff66aa;
+  border:none;
+  padding:14px 32px;
+  border-radius:18px;
+  font-size:1.2rem;
+  color:white;
+  cursor:pointer;
+  margin-top:35px;
+}
+button:hover{background:#ff3399}
+
+/* COUNTDOWN */
+.countdown{
+  font-size:6.5rem;
+  animation:color 1s infinite;
+}
+@keyframes color{
+  0%{color:#ff3366}
+  50%{color:#ff66cc}
+  100%{color:#ff3366}
+}
+
+/* FLOATING EMOJIS */
+.emoji{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* HEARTBEAT */
+.heartbeat{
+  animation:beat 1.2s infinite;
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.1)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 COUNTDOWN -->
+<section id="p1" class="active">
+<h1>Happy Birthday Bubulu 🎉💖</h1>
+<p>Special surprise from Shubulu 💝</p>
+<div class="countdown" id="count">10</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2">
+<h1>Hey Bubulu 🥹💝</h1>
+<p class="heartbeat">❤️🧁🐰🧸🌸💌</p>
+<p id="type1"></p>
+<button onclick="go(2,3)">Next 🎁</button>
+</section>
+
+<!-- PAGE 3 -->
+<section id="p3">
+<h1>My Sweet Bubulu 🥰</h1>
+<p class="heartbeat">🌹🎂🐇💖🧸</p>
+<p id="type2"></p>
+<button onclick="go(3,4)">Next 🎁</button>
+</section>
+
+<!-- PAGE 4 -->
+<section id="p4">
+<h1>Love You Always 💕</h1>
+<p class="heartbeat">🐰💝🧁🎉🌸</p>
+<p id="type3"></p>
+<button onclick="go(4,5)">Next 🎁</button>
+</section>
+
+<!-- PAGE 5 -->
+<section id="p5">
+<h1>Forever Us 🥹💞</h1>
+<p class="heartbeat">🧸💌🌹🐇❤️</p>
+<p id="type4"></p>
+<button onclick="go(5,6)">Next 🎁</button>
+</section>
+
+<!-- PAGE 6 FINAL -->
+<section id="p6">
+<h1>Hey Gentleman 😘💌</h1>
+<p class="heartbeat">🎆🎇🎉💖🥹</p>
+<p>
+Hey gentleman, please be mine forever and ever so that I can be the most excited one in your birthdays for life 🎉🥳🥹💌
+</p>
+<p><b>— Shubulu 💝</b></p>
+<canvas id="fire"></canvas>
+</section>
+
+<script>
+/* NAVIGATION */
+function go(a,b){
+ document.getElementById("p"+a).classList.remove("active");
+ document.getElementById("p"+b).classList.add("active");
+ startTyping(b);
+}
+
+/* COUNTDOWN */
+let c=10;
+let el=document.getElementById("count");
+let t=setInterval(()=>{
+ el.innerHTML=c;
+ emoji();
+ confetti();
+ c--;
+ if(c<0){clearInterval(t);go(1,2)}
+},1000);
+
+/* FLOATING EMOJIS */
+function emoji(){
+ let e=document.createElement("div");
+ e.className="emoji";
+ e.innerHTML=["❤️","🧁","🐰","🧸","🌸","💌"][Math.floor(Math.random()*6)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.fontSize=22+Math.random()*30+"px";
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),5000);
+}
+
+/* CONFETTI */
+function confetti(){
+ let c=document.createElement("div");
+ c.className="confetti";
+ c.style.left=Math.random()*100+"vw";
+ c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+ document.body.appendChild(c);
+ setTimeout(()=>c.remove(),4000);
+}
+
+/* TYPING EFFECT */
+const texts=[
+ "",
+ "Every moment with you feels sweeter than a cupcake 🧁💖",
+ "Your smile is my favourite place to rest 🥰🌸",
+ "With you, life feels magical every single day ✨💝",
+ "I want to celebrate every birthday of yours forever 🎂💞"
+];
+
+function startTyping(n){
+ let el=document.getElementById("type"+(n-1));
+ if(!el) return;
+ let i=0;
+ el.innerHTML="";
+ let s=setInterval(()=>{
+   el.innerHTML+=texts[n-1][i];
+   i++;
+   if(i>=texts[n-1].length) clearInterval(s);
+ },50);
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fire");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth; canvas.height=innerHeight;
+let parts=[];
+function boom(){
+ for(let i=0;i<100;i++){
+  parts.push({
+   x:Math.random()*canvas.width,
+   y:canvas.height,
+   vx:(Math.random()-0.5)*7,
+   vy:-Math.random()*9,
+   a:1,
+   c:`hsl(${Math.random()*360},100%,50%)`
+  });
+ }
+}
+setInterval(()=>{if(p6.classList.contains("active"))boom()},600);
+
+function animate(){
+ ctx.fillStyle="rgba(0,0,0,0.25)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ parts.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=0.1;p.a-=0.01;
+  ctx.globalAlpha=p.a;
+  ctx.fillStyle=p.c;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+ });
+ parts=parts.filter(p=>p.a>0);
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
